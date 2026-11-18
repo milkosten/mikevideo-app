@@ -14,8 +14,8 @@ android {
         applicationId = "com.mikeos.video"
         minSdk = 31
         targetSdk = 35
-        versionCode = 18
-        versionName = "0.16.0"
+        versionCode = 19
+        versionName = "0.16.0-r242"
 
         // MikeDaemon runs ON the phone (loopback). Auth token is pinned for dev.
         buildConfigField("String", "DAEMON_BASE_URL", "\"https://127.0.0.1:7743\"")
