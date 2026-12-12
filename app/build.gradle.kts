@@ -6,6 +6,8 @@ plugins {
     id("com.google.devtools.ksp")
 }
 
+val daemonToken = providers.environmentVariable("MIKEVIDEO_DAEMON_TOKEN").orElse("")
+
 android {
     namespace = "com.mikeos.video"
     compileSdk = 35
@@ -17,12 +19,12 @@ android {
         versionCode = 19
         versionName = "0.16.0-r242"
 
-        // MikeDaemon runs ON the phone (loopback). Auth token is pinned for dev.
+        // MikeDaemon runs ON the phone (loopback). Device builds receive their token from the environment.
         buildConfigField("String", "DAEMON_BASE_URL", "\"https://127.0.0.1:7743\"")
         buildConfigField(
             "String",
             "DAEMON_TOKEN",
-            "\"7bdc23451b18b5801036f992b66a872670975d19\""
+            groovy.json.JsonOutput.toJson(daemonToken.get())
         )
 
         // mikevideo-cloud control plane (video.osmike.com) — valid public TLS behind
